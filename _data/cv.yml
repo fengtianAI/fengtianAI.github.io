@@ -17,7 +17,7 @@ cv:
       username: example
 
   address:
-    street: 
+    street:
     city: 杭州市
     region: 浙江省
     postalCode: 310000
@@ -25,7 +25,6 @@ cv:
 
   sections:
     Education:
-
       - institution: Eidgenössische Technische Hochschule
         location: Zurich, Switzerland
         area: Physics
@@ -99,10 +98,10 @@ cv:
       - company: 数据挖掘实习生
         position: 百度上海研发中心
         location: 上海，中国
-        url: 
+        url:
         start_date: 2016.05
         end_date: 2016.10
-        summary: 
+        summary:
         # highlights:
         #   - Relativity
         #   - Description 2.
@@ -110,10 +109,10 @@ cv:
       - company: 建筑模型展示平台\&缘寝空间APP
         position: 上海育渺科技
         location: 上海，中国
-        url: 
+        url:
         start_date: 2015.01
         end_date: 2016.01
-        summary: 
+        summary:
         # highlights:
         #   - Relativity
         #   - Description 2.
@@ -121,10 +120,10 @@ cv:
       - company: 存储系统优化实习生
         position: 武汉光电国家实验室
         location: 武汉，中国
-        url: 
+        url:
         start_date: 2013.06
         end_date: 2013.10
-        summary: 
+        summary:
         # highlights:
         #   - Relativity
         #   - Description 2.
@@ -132,25 +131,24 @@ cv:
       - company: 智能家居玩具 & 恋爱笔记 APP
         position: 武汉小嘿科技
         location: 武汉，中国
-        url: 
+        url:
         start_date: 2012.01
         end_date: 2013.01
-        summary: 
-        # highlights:
-        #   - Relativity
-        #   - Description 2.
-        
-      - company: Android 开发实习生
-        position: 腾讯计算机系统有限公司
-        location: 深圳，中国
-        url: 
-        start_date: 2011.07
-        end_date: 2011.10
-        summary: 
+        summary:
         # highlights:
         #   - Relativity
         #   - Description 2.
 
+      - company: Android 开发实习生
+        position: 腾讯计算机系统有限公司
+        location: 深圳，中国
+        url:
+        start_date: 2011.07
+        end_date: 2011.10
+        summary:
+        # highlights:
+        #   - Relativity
+        #   - Description 2.
 
     Awards:
       - title: Nobel Prize in Physics

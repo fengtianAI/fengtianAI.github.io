@@ -3,19 +3,25 @@
 
 {% assign patents = site.data.patents %}
 
-{% if patents == nil or patents.size == 0 %}
+{% if patents == null or patents.size == 0 %}
   <p>暂无专利数据，请在 <code>_data/patents.yml</code> 中添加。</p>
 {% else %}
   {% assign groups = patents | group_by: 'year' | sort: 'name' | reverse %}
   {% for group in groups %}
-    <h2 class="bibliography"><span>{{ group.name }}</span></h2>
+    <h2 class="bibliography">
+      <span>{{ group.name }}</span>
+    </h2>
     <ol class="bibliography">
       {% for patent in group.items %}
         <li>
           {% if patent.type or patent.selected %}
             <div class="abbr">
-              {% if patent.type %}<abbr class="badge">{{ patent.type }}</abbr>{% endif %}
-              {% if patent.selected %}<abbr class="badge award">代表专利</abbr>{% endif %}
+              {% if patent.type -%}
+                <abbr class="badge">{{ patent.type }}</abbr>
+              {%- endif %}
+              {% if patent.selected -%}
+                <abbr class="badge award">代表专利</abbr>
+              {%- endif %}
             </div>
           {% endif %}
           <div>
@@ -25,7 +31,11 @@
                 {% assign inventors = patent.inventors | split: ',' %}
                 {% for inventor in inventors %}
                   {% assign name = inventor | strip %}
-                  {% if name == site.first_name %}<em>{{ name }}</em>{% else %}{{ name }}{% endif %}
+                  {% if name == site.first_name -%}
+                    <em>{{ name }}</em>
+                  {%- else -%}
+                    {{- name -}}
+                  {%- endif %}
                   {%- unless forloop.last %}, {% endunless -%}
                 {% endfor %}
               </div>
@@ -34,8 +44,14 @@
               <div class="periodical">
                 <em>
                   {%- if patent.number %}{{ patent.number }}{% endif -%}
-                  {%- if patent.status %}{% if patent.number %} · {% endif %}{{ patent.status }}{% endif -%}
-                  {%- if patent.date %}{% if patent.number or patent.status %} · {% endif %}{{ patent.date }}{% endif -%}
+                  {%- if patent.status -%}
+                    {%- if patent.number %} · {% endif -%}
+                    {{- patent.status -}}
+                  {%- endif -%}
+                  {%- if patent.date -%}
+                    {%- if patent.number or patent.status %} · {% endif -%}
+                    {{- patent.date -}}
+                  {%- endif -%}
                 </em>
               </div>
             {% endif %}
