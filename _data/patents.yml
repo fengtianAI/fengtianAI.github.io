@@ -1,54 +1,292 @@
 # -----------------------------------------------------------------------------
 # 专利清单 —— 展示在 /patents/ 页面
 # -----------------------------------------------------------------------------
-# 按 year 自动倒序分组，不用手动排序；同一年内按本文件中的先后顺序显示。
+# 数据来源：_patents/陶建容（风天）个人主页专利资料.docx，共 34 件中国授权发明专利。
+# first_inventor: true 的 5 件为第一发明人专利，单独置顶展示；
+# 其余按授权公告日倒序，折叠在「查看全部 34 件」中。
 #
-# 必填字段：title、year
-# 其余字段可以留空，或整行删掉，页面会自动跳过。
-#
-#   title      专利名称
-#   year       年份（用于分组，填授权年或申请年均可）
-#   type       类型：发明专利 / 实用新型 / 外观设计 / 软件著作权
-#   status     状态：已授权 / 实质审查中 / 已公开
-#   number     专利号 / 申请号 / 公开号
-#   date       具体日期，如 2024-05-20，显示在专利号后面
-#   inventors  发明人，用逗号分隔；与 _config.yml 中 first_name 同名者自动加粗
-#   abstract   摘要，点击条目上的「摘要」按钮展开
-#   url        专利详情链接（国家知识产权局、Google Patents 等）
-#   selected   true 时条目上显示「代表专利」标记
-#
-# 下面三条是示例，照着格式替换成你自己的专利即可。
+#   title       专利名称
+#   number      授权公告号（页面上点击可跳转 Google Patents）
+#   grant_date  授权公告日，同时用于排序
+#   assignee    申请人（单位）
+#   app_number  申请号
+#   app_date    申请日
+#   rank        本人在发明人中的排名
 # -----------------------------------------------------------------------------
 
-- title: 一种基于深度强化学习的游戏竞技机器人训练方法及装置
-  year: 2024
-  type: 发明专利
-  status: 已授权
-  number: CN202310123456.7
-  date: 2024-05-20
-  inventors: 陶建容, 张三, 李四
-  selected: true
-  abstract: >
-    本发明公开了一种基于深度强化学习的游戏竞技机器人训练方法及装置，
-    通过自对弈与课程学习相结合的方式，在显著降低训练算力成本的同时，
-    使机器人具备与不同水平玩家匹配的拟人化对战能力。
-  url:
+- title: 游戏指令模型的训练方法、装置、存储介质和计算设备
+  number: CN116688506B
+  grant_date: 2026-06-19
+  assignee: 杭州网易智企科技有限公司
+  app_number: "202310625667.X"
+  app_date: 2023-05-29
+  rank: 第 1 位，共 7 人
+  first_inventor: true
 
-- title: 一种游戏外挂行为的实时检测与防控方法
-  year: 2023
-  type: 发明专利
-  status: 实质审查中
-  number: CN202210987654.3
-  date: 2023-09-12
-  inventors: 陶建容, 王五
-  abstract: >
-    本发明提供了一种面向在线游戏的外挂行为实时检测方法，
-    基于玩家行为序列建模与异常检测，实现毫秒级识别与分级处置。
+- title: 一种游戏数据的处理方法和装置
+  number: CN109754290B
+  grant_date: 2024-06-04
+  assignee: 网易（杭州）网络有限公司
+  app_number: "201910037037.4"
+  app_date: 2019-01-15
+  rank: 第 1 位，共 6 人
+  first_inventor: true
 
-- title: 游戏智能匹配推荐系统 V1.0
-  year: 2022
-  type: 软件著作权
-  status: 已登记
-  number: 2022SR0123456
-  date: 2022-03-08
-  inventors: 陶建容
+- title: 游戏数据处理方法、装置、存储介质和电子装置
+  number: CN109821244B
+  grant_date: 2022-07-29
+  assignee: 网易（杭州）网络有限公司
+  app_number: "201910054620.6"
+  app_date: 2019-01-21
+  rank: 第 1 位，共 6 人
+  first_inventor: true
+
+- title: 游戏中的外挂检测方法及系统、电子设备和存储介质
+  number: CN108905209B
+  grant_date: 2022-03-22
+  assignee: 网易（杭州）网络有限公司
+  app_number: "201810592491.1"
+  app_date: 2018-06-11
+  rank: 唯一发明人
+  first_inventor: true
+
+- title: 一种游戏数据的处理方法和装置
+  number: CN109767269B
+  grant_date: 2022-02-22
+  assignee: 网易（杭州）网络有限公司
+  app_number: "201910037504.3"
+  app_date: 2019-01-15
+  rank: 第 1 位，共 6 人
+  first_inventor: true
+
+- title: 射击游戏的作弊检测方法、介质、装置和计算设备
+  number: CN117462960B
+  grant_date: 2026-12-04
+  assignee: 杭州网易智企科技有限公司
+  app_number: "202311222633.2"
+  app_date: 2023-09-20
+  rank: 第 5 位，共 5 人
+
+- title: 游戏轨迹数据预处理方法及相关设备
+  number: CN115221367B
+  grant_date: 2026-05-26
+  assignee: 网易（杭州）网络有限公司
+  app_number: "202210723022.5"
+  app_date: 2022-06-21
+  rank: 第 5 位，共 9 人
+
+- title: 外挂规则生成方法、外挂检测方法、装置及电子设备
+  number: CN115221860B
+  grant_date: 2026-05-15
+  assignee: 网易（杭州）网络有限公司
+  app_number: "202210690861.1"
+  app_date: 2022-06-17
+  rank: 第 5 位，共 8 人
+
+- title: 数据众包标注的分发方法、装置、电子设备及存储介质
+  number: CN115270940B
+  grant_date: 2025-12-16
+  assignee: 网易（杭州）网络有限公司
+  app_number: "202210834624.8"
+  app_date: 2022-07-14
+  rank: 第 7 位，共 10 人
+
+- title: 信息推荐方法、设备、电子设备及存储介质
+  number: CN114797115B
+  grant_date: 2025-10-17
+  assignee: 网易（杭州）网络有限公司
+  app_number: "202210373174.7"
+  app_date: 2022-04-11
+  rank: 第 2 位，共 4 人
+
+- title: 一种游戏外挂的检测方法、装置、电子设备及存储介质
+  number: CN115888121B
+  grant_date: 2025-08-22
+  assignee: 网易（杭州）网络有限公司
+  app_number: "202211203980.6"
+  app_date: 2022-09-29
+  rank: 第 5 位，共 8 人
+
+- title: 一种游戏中的外挂检测方法、装置、电子设备及存储介质
+  number: CN114832384B
+  grant_date: 2025-08-19
+  assignee: 网易（杭州）网络有限公司
+  app_number: "202210505758.5"
+  app_date: 2022-05-10
+  rank: 第 6 位，共 12 人
+
+- title: 外挂识别的方法及装置、电子设备、存储介质
+  number: CN113926201B
+  grant_date: 2025-07-29
+  assignee: 网易（杭州）网络有限公司
+  app_number: "202111400520.8"
+  app_date: 2021-11-24
+  rank: 第 3 位，共 18 人
+
+- title: 一种游戏外挂检测方法、装置、电子设备及可读存储介质
+  number: CN114712861B
+  grant_date: 2025-07-29
+  assignee: 网易（杭州）网络有限公司
+  app_number: "202210435738.5"
+  app_date: 2022-04-24
+  rank: 第 6 位，共 12 人
+
+- title: 游戏外挂的检测方法、装置、电子设备及存储介质
+  number: CN112587932B
+  grant_date: 2024-11-12
+  assignee: 网易（杭州）网络有限公司
+  app_number: "202011612751.0"
+  app_date: 2020-12-30
+  rank: 第 5 位，共 7 人
+
+- title: 游戏外挂的检测方法、装置、服务器及存储介质
+  number: CN112604297B
+  grant_date: 2024-11-08
+  assignee: 网易（杭州）网络有限公司
+  app_number: "202011588884.9"
+  app_date: 2020-12-29
+  rank: 第 5 位，共 7 人
+
+- title: 游戏的透视外挂检测方法、装置、设备及存储介质
+  number: CN111821693B
+  grant_date: 2024-09-10
+  assignee: 网易（杭州）网络有限公司
+  app_number: "202010727849.4"
+  app_date: 2020-07-24
+  rank: 第 8 位，共 10 人
+
+- title: 一种插入广告的方法、装置、计算机设备和介质
+  number: CN112085532B
+  grant_date: 2024-03-22
+  assignee: 网易（杭州）网络有限公司
+  app_number: "202010949856.9"
+  app_date: 2020-09-10
+  rank: 第 3 位，共 5 人
+
+- title: 一种道具推荐方法、装置、电子设备和存储介质
+  number: CN111870958B
+  grant_date: 2024-02-23
+  assignee: 网易（杭州）网络有限公司
+  app_number: "202010790182.2"
+  app_date: 2020-08-07
+  rank: 第 5 位，共 7 人
+
+- title: 游戏服务器合并效果预测方法、装置、设备及存储介质
+  number: CN111773663B
+  grant_date: 2024-02-23
+  assignee: 网易（杭州）网络有限公司
+  app_number: "202010655515.0"
+  app_date: 2020-07-09
+  rank: 第 5 位，共 7 人
+
+- title: 地图场景预加载方法、模型训练方法、设备及存储介质
+  number: CN111729305B
+  grant_date: 2024-02-09
+  assignee: 网易（杭州）网络有限公司
+  app_number: "202010584042.X"
+  app_date: 2020-06-23
+  rank: 第 4 位，共 6 人
+
+- title: 一种群组推荐方法、装置、电子设备及存储介质
+  number: CN111888769B
+  grant_date: 2024-02-09
+  assignee: 网易（杭州）网络有限公司
+  app_number: "202010803817.8"
+  app_date: 2020-08-11
+  rank: 第 6 位，共 8 人
+
+- title: 一种网络游戏的玩家预测方法、装置、计算机设备和介质
+  number: CN111803957B
+  grant_date: 2024-02-09
+  assignee: 网易（杭州）网络有限公司
+  app_number: "202010694180.3"
+  app_date: 2020-07-17
+  rank: 第 5 位，共 8 人
+
+- title: 游戏道具的整理方法、装置和电子设备
+  number: CN111729310B
+  grant_date: 2024-02-09
+  assignee: 网易（杭州）网络有限公司
+  app_number: "202010594918.9"
+  app_date: 2020-06-24
+  rank: 第 4 位，共 6 人
+
+- title: 游戏中异常账号的识别方法、装置、电子设备及存储介质
+  number: CN113440856B
+  grant_date: 2024-02-02
+  assignee: 网易（杭州）网络有限公司
+  app_number: "202110801380.9"
+  app_date: 2021-07-15
+  rank: 第 5 位，共 7 人
+
+- title: 流失预测模型的训练方法、玩家流失原因分析方法及装置
+  number: CN111861588B
+  grant_date: 2023-10-31
+  assignee: 网易（杭州）网络有限公司
+  app_number: "202010784091.8"
+  app_date: 2020-08-06
+  rank: 第 4 位，共 6 人
+
+- title: 一种游戏中的资源推荐方法及装置
+  number: CN111870959B
+  grant_date: 2023-10-27
+  assignee: 网易（杭州）网络有限公司
+  app_number: "202010790186.0"
+  app_date: 2020-08-07
+  rank: 第 5 位，共 7 人
+
+- title: 游戏中同步器的检测方法、装置、处理设备及存储介质
+  number: CN111375210B
+  grant_date: 2023-09-26
+  assignee: 网易（杭州）网络有限公司
+  app_number: "202010199588.3"
+  app_date: 2020-03-19
+  rank: 第 4 位，共 6 人
+
+- title: 游戏中的自动挂检测方法、装置、设备及存储介质
+  number: CN111389013B
+  grant_date: 2023-08-22
+  assignee: 网易（杭州）网络有限公司
+  app_number: "202010199488.0"
+  app_date: 2020-03-19
+  rank: 第 5 位，共 7 人
+
+- title: 一种信息验证的方法、装置、计算机设备及存储介质
+  number: CN113536270B
+  grant_date: 2023-08-08
+  assignee: 网易（杭州）网络有限公司
+  app_number: "202110844840.6"
+  app_date: 2021-07-26
+  rank: 第 5 位，共 7 人
+
+- title: 游戏中的自动挂检测方法、装置、设备及存储介质
+  number: CN111359223B
+  grant_date: 2023-03-31
+  assignee: 网易（杭州）网络有限公司
+  app_number: "202010199322.9"
+  app_date: 2020-03-19
+  rank: 第 5 位，共 7 人
+
+- title: 一种基于手机App安装列表的用户画像方法
+  number: CN110727864B
+  grant_date: 2022-12-13
+  assignee: 浙江大学
+  app_number: "201910926108.6"
+  app_date: 2019-09-27
+  rank: 第 3 位，共 4 人
+
+- title: 游戏服务器的健康状态获取方法、装置、设备及存储介质
+  number: CN112817832B
+  grant_date: 2022-09-30
+  assignee: 网易（杭州）网络有限公司
+  app_number: "202110071560.6"
+  app_date: 2021-01-19
+  rank: 第 5 位，共 8 人
+
+- title: 游戏外挂玩家检测方法和装置
+  number: CN109091871B
+  grant_date: 2022-04-29
+  assignee: 网易（杭州）网络有限公司
+  app_number: "201811083771.6"
+  app_date: 2018-09-17
+  rank: 第 2 位，共 4 人

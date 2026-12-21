@@ -1,0 +1,51 @@
+<!-- 渲染一组专利条目，由 patents.liquid 传入 include.list。 -->
+
+<ol class="bibliography">
+  {% for patent in include.list %}
+    <li>
+      <div class="abbr">
+        <abbr class="badge">发明专利</abbr>
+        {% if patent.first_inventor -%}
+          <abbr class="badge award">第一发明人</abbr>
+        {%- endif %}
+      </div>
+      <div>
+        <div class="title">{{ patent.title }}</div>
+        {% if patent.assignee or patent.rank %}
+          <div class="author">
+            {%- if patent.assignee %}{{ patent.assignee }}{% endif -%}
+            {%- if patent.rank -%}
+              {%- if patent.assignee %} · {% endif %}发明人 <em>陶建容</em>（{{ patent.rank }}）
+            {%- endif -%}
+          </div>
+        {% endif %}
+        {% if patent.app_number or patent.app_date %}
+          <div class="periodical">
+            <em>
+              {%- if patent.app_number %}申请号 {{ patent.app_number }}{% endif -%}
+              {%- if patent.app_date -%}
+                {%- if patent.app_number %} · {% endif %}申请日 {{ patent.app_date -}}
+              {%- endif -%}
+            </em>
+          </div>
+        {% endif %}
+        {% if patent.number %}
+          <div class="links">
+            <a
+              href="https://patents.google.com/patent/{{ patent.number }}/zh"
+              class="btn btn-sm z-depth-0"
+              role="button"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {{ patent.number }}
+            </a>
+            {% if patent.grant_date %}
+              <span class="patent-grant-date">授权公告 {{ patent.grant_date }}</span>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+    </li>
+  {% endfor %}
+</ol>

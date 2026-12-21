@@ -13,3 +13,5 @@ assets/rendercv/rendercv_output/*.typ
 Gemfile.lock
 node_modules/
 vendor
+# 专利原始资料（含内部核对与驳回记录，不公开）
+_patents/

@@ -1,78 +1,24 @@
-<!-- 渲染 _data/patents.yml，按年份倒序分组。 -->
-<!-- 沿用 bibliography 的类名，直接复用论文列表的样式与 bibsearch.js 的筛选逻辑。 -->
+<!-- 渲染 _data/patents.yml。 -->
+<!-- 第一发明人专利置顶，其余折叠在 <details> 里；沿用 bibliography 的类名复用论文列表样式。 -->
 
 {% assign patents = site.data.patents %}
 
 {% if patents == null or patents.size == 0 %}
   <p>暂无专利数据，请在 <code>_data/patents.yml</code> 中添加。</p>
 {% else %}
-  {% assign groups = patents | group_by: 'year' | sort: 'name' | reverse %}
-  {% for group in groups %}
-    <h2 class="bibliography">
-      <span>{{ group.name }}</span>
-    </h2>
-    <ol class="bibliography">
-      {% for patent in group.items %}
-        <li>
-          {% if patent.type or patent.selected %}
-            <div class="abbr">
-              {% if patent.type -%}
-                <abbr class="badge">{{ patent.type }}</abbr>
-              {%- endif %}
-              {% if patent.selected -%}
-                <abbr class="badge award">代表专利</abbr>
-              {%- endif %}
-            </div>
-          {% endif %}
-          <div>
-            <div class="title">{{ patent.title }}</div>
-            {% if patent.inventors %}
-              <div class="author">
-                {% assign inventors = patent.inventors | split: ',' %}
-                {% for inventor in inventors %}
-                  {% assign name = inventor | strip %}
-                  {% if name == site.first_name -%}
-                    <em>{{ name }}</em>
-                  {%- else -%}
-                    {{- name -}}
-                  {%- endif %}
-                  {%- unless forloop.last %}, {% endunless -%}
-                {% endfor %}
-              </div>
-            {% endif %}
-            {% if patent.number or patent.status or patent.date %}
-              <div class="periodical">
-                <em>
-                  {%- if patent.number %}{{ patent.number }}{% endif -%}
-                  {%- if patent.status -%}
-                    {%- if patent.number %} · {% endif -%}
-                    {{- patent.status -}}
-                  {%- endif -%}
-                  {%- if patent.date -%}
-                    {%- if patent.number or patent.status %} · {% endif -%}
-                    {{- patent.date -}}
-                  {%- endif -%}
-                </em>
-              </div>
-            {% endif %}
-            {% if patent.abstract or patent.url %}
-              <div class="links">
-                {% if patent.abstract %}
-                  <a class="abstract btn btn-sm z-depth-0" role="button">摘要</a>
-                {% endif %}
-                {% if patent.url %}
-                  <a href="{{ patent.url }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener noreferrer">详情</a>
-                {% endif %}
-              </div>
-            {% endif %}
-            {% if patent.abstract %}
-              <div class="abstract hidden">
-                <p>{{ patent.abstract }}</p>
-              </div>
-            {% endif %}
-          </div>
-        </li>
-      {% endfor %}
-    </ol>
-  {% endfor %}
+  {% assign sorted = patents | sort: 'grant_date' | reverse %}
+  {% assign featured = sorted | where: 'first_inventor', true %}
+  {% assign others = sorted | where_exp: 'p', 'p.first_inventor != true' %}
+
+  <h2 class="bibliography">
+    <span>第一发明人授权专利 · {{ featured.size }} 件</span>
+  </h2>
+  {% include patents_list.liquid list = featured %}
+
+  {% if others.size > 0 %}
+    <details class="patents-more">
+      <summary>查看全部 {{ patents.size }} 件 · 展开其余 {{ others.size }} 件授权专利</summary>
+      {% include patents_list.liquid list = others %}
+    </details>
+  {% endif %}
 {% endif %}
