@@ -25,7 +25,7 @@ ninja.data = [{
           },
         },{id: "nav-专利",
           title: "专利",
-          description: "",
+          description: "34 件中国授权发明专利，其中 5 件为第一发明人",
           section: "导航",
           handler: () => {
             window.location.href = "/patents/";
