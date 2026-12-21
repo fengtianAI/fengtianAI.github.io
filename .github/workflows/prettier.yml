@@ -20,7 +20,7 @@ jobs:
       - name: Setup Node.js ⚙️
         uses: actions/setup-node@v4
       - name: Install Prettier 💾
-        run: npm install --save-dev --save-exact prettier @shopify/prettier-plugin-liquid
+        run: npm ci # 用 package-lock.json 锁定的版本，避免 CI 每次装最新版导致结果漂移
       - name: Prettier Check 🔎
         id: prettier
         run: npx prettier . --check

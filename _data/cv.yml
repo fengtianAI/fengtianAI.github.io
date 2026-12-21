@@ -3,7 +3,9 @@ cv:
   label: 游戏AI修真者，AI科学家，高级工程师
   email: taojianrong0@gmail.com / 13018945396@163.com
   phone: +86-13018945396
-  website: hztaojianrong
+  # website 需填完整 URL（如 https://fengtianAI.github.io），否则会被渲染成失效的站内相对链接
+  # website: hztaojianrong
+  website:
   location: Hangzhou, China
   image: ""
   # summary: 一名游戏行业的AI修真者
