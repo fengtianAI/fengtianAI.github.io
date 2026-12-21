@@ -4,7 +4,7 @@ title: 项目作品
 permalink: /projects/
 description: 个人项目作品集
 nav: true
-nav_order: 3
+nav_order: 4
 display_categories: [work, fun]
 horizontal: false
 ---

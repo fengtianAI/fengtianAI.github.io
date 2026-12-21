@@ -4,7 +4,7 @@ permalink: /teaching/
 title: 教学
 description: 课程资料、教学计划与资源
 nav: true
-nav_order: 6
+nav_order: 7
 calendar: true
 ---
 

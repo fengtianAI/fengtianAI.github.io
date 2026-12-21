@@ -4,7 +4,7 @@ permalink: /repositories/
 title: 代码仓库
 description: 修改 _data/repositories.yml 来展示你的 GitHub 个人资料和仓库
 nav: true
-nav_order: 4
+nav_order: 5
 ---
 
 {% if site.data.repositories.github_users %}

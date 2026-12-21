@@ -4,7 +4,7 @@ permalink: /people/
 title: 团队成员
 description: 实验室或小组成员介绍
 nav: true
-nav_order: 7
+nav_order: 8
 
 profiles:
   # if you want to include more than one profile, just replicate the following block
