@@ -23,6 +23,13 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/publications/";
           },
+        },{id: "nav-专利",
+          title: "专利",
+          description: "",
+          section: "导航",
+          handler: () => {
+            window.location.href = "/patents/";
+          },
         },{id: "nav-项目作品",
           title: "项目作品",
           description: "个人项目作品集",
