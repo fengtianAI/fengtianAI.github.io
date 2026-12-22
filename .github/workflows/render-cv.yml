@@ -1,14 +1,23 @@
 name: Render a CV
+# 已停用自动触发，改为仅手动运行。
+#
+# 原因：本工作流的 CLI 用法（rendercv render X --settings Y）是 RenderCV 2.x 的语法，
+# 而 requirements.txt 未锁版本，CI 装到 2.x 后会因 _data/cv.yml 中的 label / image /
+# address 三个字段报 "This field is unknown" 而失败。这三个字段正是 _layouts/cv.liquid
+# 渲染网站 CV 页头衔与地址所依赖的，删掉会让页面内容缺失。
+#
+# 生成的 PDF 目前未被站点引用（_pages/cv.md 的 cv_pdf 指向 /assets/pdf/example_pdf.pdf），
+# 因此停用不影响网站。需要时在 Actions 页面手动触发，或恢复下面注释掉的 push 触发。
 on:
-  push:
-    branches:
-      - main
-      - master
-    paths:
-      - "_data/cv.yml"
-      - "assets/rendercv/design.yaml"
-      - "assets/rendercv/locale.yaml"
-      - "assets/rendercv/settings.yaml"
+  # push:
+  #   branches:
+  #     - main
+  #     - master
+  #   paths:
+  #     - "_data/cv.yml"
+  #     - "assets/rendercv/design.yaml"
+  #     - "assets/rendercv/locale.yaml"
+  #     - "assets/rendercv/settings.yaml"
   workflow_call:
   workflow_dispatch:
 permissions:
