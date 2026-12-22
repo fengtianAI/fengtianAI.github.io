@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://fengtianAI.github.io/sitemap.xml
+Sitemap: https://fengtian.me/sitemap.xml
