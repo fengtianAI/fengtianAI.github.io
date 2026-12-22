@@ -1,5 +1,4 @@
-<!-- 渲染 _data/patents.yml。 -->
-<!-- 第一发明人专利置顶，其余折叠在 <details> 里；沿用 bibliography 的类名复用论文列表样式。 -->
+<!-- /patents/ 页面主体：顶部数据概览 + 第一发明人大卡片 + 其余专利折叠小卡片。 -->
 
 {% assign patents = site.data.patents %}
 
@@ -9,15 +8,48 @@
   {% assign sorted = patents | sort: 'grant_date' | reverse %}
   {% assign featured = sorted | where: 'first_inventor', true %}
   {% assign others = sorted | where_exp: 'p', 'p.first_inventor != true' %}
+  {% assign dates = patents | map: 'grant_date' | sort %}
+  {% assign first_year = dates | first | date: '%Y' %}
+  {% assign last_year = dates | last | date: '%Y' %}
+  {% assign assignees = patents | map: 'assignee' | uniq %}
 
-  <h2 class="bibliography">
-    <span>第一发明人授权专利 · {{ featured.size }} 件</span>
-  </h2>
-  {% include patents_list.liquid list = featured %}
+  <section class="patent-stats" aria-label="专利概览">
+    <div class="patent-stat">
+      <span class="patent-stat-num">{{ patents.size }}</span>
+      <span class="patent-stat-label">授权发明专利</span>
+    </div>
+    <div class="patent-stat">
+      <span class="patent-stat-num">{{ featured.size }}</span>
+      <span class="patent-stat-label">第一发明人</span>
+    </div>
+    <div class="patent-stat">
+      <span class="patent-stat-num">{{ first_year }}–{{ last_year }}</span>
+      <span class="patent-stat-label">授权年份跨度</span>
+    </div>
+    <div class="patent-stat">
+      <span class="patent-stat-num">{{ assignees.size }}</span>
+      <span class="patent-stat-label">申请单位</span>
+    </div>
+  </section>
+
+  <section class="patent-domains" aria-label="技术方向分布">
+    {% assign groups = patents | group_by: 'category' | sort: 'size' | reverse %}
+    {% for group in groups %}
+      {% assign meta = site.data.patent_categories[group.name] %}
+      <span class="patent-domain">
+        <i class="fa-solid {{ meta.icon }}" aria-hidden="true"></i>
+        {{ meta.label }}
+        <b>{{ group.items.size }}</b>
+      </span>
+    {% endfor %}
+  </section>
+
+  <h2 class="patent-section-title">第一发明人专利</h2>
+  {% include patents_list.liquid list = featured featured = true %}
 
   {% if others.size > 0 %}
     <details class="patents-more">
-      <summary>查看全部 {{ patents.size }} 件 · 展开其余 {{ others.size }} 件授权专利</summary>
+      <summary>查看全部 {{ patents.size }} 件 · 展开其余 {{ others.size }} 件</summary>
       {% include patents_list.liquid list = others %}
     </details>
   {% endif %}

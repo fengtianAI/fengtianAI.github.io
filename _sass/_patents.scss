@@ -1,0 +1,195 @@
+/*******************************************************************************
+ * 专利页面：数据概览、技术方向标签与专利卡片网格
+ ******************************************************************************/
+
+.patent-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  margin: 2rem 0 1.5rem;
+  background-color: var(--global-divider-color);
+  border: 1px solid var(--global-divider-color);
+  border-radius: 8px;
+  overflow: hidden;
+
+  @media (max-width: 576px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.patent-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 1.1rem 0.5rem;
+  background-color: var(--global-card-bg-color);
+  text-align: center;
+}
+
+.patent-stat-num {
+  color: var(--global-theme-color);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.patent-stat-label {
+  color: var(--global-text-color-light);
+  font-size: 0.8rem;
+}
+
+.patent-domains {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.patent-domain {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 999px;
+  color: var(--global-text-color-light);
+  font-size: 0.85rem;
+
+  i {
+    color: var(--global-theme-color);
+  }
+
+  b {
+    color: var(--global-text-color);
+    font-weight: 600;
+  }
+}
+
+.patent-section-title {
+  margin-bottom: 1.25rem;
+  color: var(--global-divider-color);
+  border-top: 1px solid var(--global-divider-color);
+  padding-top: 1rem;
+  font-size: 1.5rem;
+  text-align: right;
+}
+
+/* 卡片网格：大卡片两列，普通卡片自适应多列 */
+.patent-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.patent-grid-featured {
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+}
+
+.patent-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.1rem 1.2rem;
+  background-color: var(--global-card-bg-color);
+  border: 1px solid var(--global-divider-color);
+  border-radius: 8px;
+  transition: all 0.2s ease-in-out;
+
+  &:hover {
+    border-color: var(--global-theme-color);
+    transform: translateY(-2px);
+  }
+}
+
+.patent-card-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+
+  i {
+    color: var(--global-theme-color);
+  }
+}
+
+.patent-card-cat {
+  color: var(--global-text-color-light);
+  font-size: 0.8rem;
+}
+
+.patent-card-flag {
+  margin-left: auto;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--global-theme-color);
+  border-radius: 999px;
+  color: var(--global-theme-color);
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.patent-card-title {
+  margin: 0;
+  color: var(--global-text-color);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.patent-card-meta {
+  margin: 0;
+  font-size: 0.82rem;
+
+  > div {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.15rem 0;
+  }
+
+  dt {
+    flex: 0 0 4.5rem;
+    color: var(--global-text-color-light);
+    font-weight: 400;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--global-text-color);
+  }
+}
+
+.patent-card-number {
+  margin-top: auto;
+  padding-top: 0.6rem;
+  border-top: 1px dashed var(--global-divider-color);
+  color: var(--global-theme-color);
+  font-family: var(--bs-font-monospace, monospace);
+  font-size: 0.85rem;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+/* 折叠控件 */
+details.patents-more {
+  margin-top: 2.5rem;
+
+  > summary {
+    cursor: pointer;
+    padding: 0.6rem 0;
+    border-top: 1px solid var(--global-divider-color);
+    color: var(--global-theme-color);
+    font-size: 1.05rem;
+    text-align: right;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  > .patent-grid {
+    margin-top: 1.25rem;
+  }
+}

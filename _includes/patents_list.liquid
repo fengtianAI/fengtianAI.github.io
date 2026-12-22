@@ -1,51 +1,49 @@
-<!-- 渲染一组专利条目，由 patents.liquid 传入 include.list。 -->
+<!-- 专利卡片网格。include.list 为条目数组，include.featured 为真时渲染大卡片。 -->
 
-<ol class="bibliography">
+<div class="patent-grid{% if include.featured %} patent-grid-featured{% endif %}">
   {% for patent in include.list %}
-    <li>
-      <div class="abbr">
-        <abbr class="badge">发明专利</abbr>
+    {% assign meta = site.data.patent_categories[patent.category] %}
+    <article class="patent-card">
+      <header class="patent-card-head">
+        <i class="fa-solid {{ meta.icon | default: 'fa-microchip' }}" aria-hidden="true"></i>
+        <span class="patent-card-cat">{{ meta.label | default: '发明专利' }}</span>
         {% if patent.first_inventor -%}
-          <abbr class="badge award">第一发明人</abbr>
+          <span class="patent-card-flag">第一发明人</span>
         {%- endif %}
-      </div>
-      <div>
-        <div class="title">{{ patent.title }}</div>
-        {% if patent.assignee or patent.rank %}
-          <div class="author">
-            {%- if patent.assignee %}{{ patent.assignee }}{% endif -%}
-            {%- if patent.rank -%}
-              {%- if patent.assignee %} · {% endif %}发明人 <em>陶建容</em>（{{ patent.rank }}）
-            {%- endif -%}
+      </header>
+
+      <h3 class="patent-card-title">{{ patent.title }}</h3>
+
+      <dl class="patent-card-meta">
+        <div>
+          <dt>授权公告</dt>
+          <dd>{{ patent.grant_date }}</dd>
+        </div>
+        <div>
+          <dt>申请人</dt>
+          <dd>{{ patent.assignee }}</dd>
+        </div>
+        <div>
+          <dt>发明人</dt>
+          <dd>陶建容 · {{ patent.rank }}</dd>
+        </div>
+        {% if include.featured %}
+          <div>
+            <dt>申请号</dt>
+            <dd>{{ patent.app_number }}（{{ patent.app_date }}）</dd>
           </div>
         {% endif %}
-        {% if patent.app_number or patent.app_date %}
-          <div class="periodical">
-            <em>
-              {%- if patent.app_number %}申请号 {{ patent.app_number }}{% endif -%}
-              {%- if patent.app_date -%}
-                {%- if patent.app_number %} · {% endif %}申请日 {{ patent.app_date -}}
-              {%- endif -%}
-            </em>
-          </div>
-        {% endif %}
-        {% if patent.number %}
-          <div class="links">
-            <a
-              href="https://patents.google.com/patent/{{ patent.number }}/zh"
-              class="btn btn-sm z-depth-0"
-              role="button"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {{ patent.number }}
-            </a>
-            {% if patent.grant_date %}
-              <span class="patent-grant-date">授权公告 {{ patent.grant_date }}</span>
-            {% endif %}
-          </div>
-        {% endif %}
-      </div>
-    </li>
+      </dl>
+
+      <a
+        class="patent-card-number"
+        href="https://patents.google.com/patent/{{ patent.number }}/zh"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {{ patent.number }}
+        <i class="fa-solid fa-arrow-up-right-from-square fa-xs" aria-hidden="true"></i>
+      </a>
+    </article>
   {% endfor %}
-</ol>
+</div>

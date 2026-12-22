@@ -186,33 +186,3 @@
 .citation-number {
   color: var(--global-theme-color);
 }
-
-/*******************************************************************************
- * 专利页面：折叠控件与授权公告日期
- ******************************************************************************/
-
-.publications {
-  details.patents-more {
-    margin-top: 2rem;
-
-    > summary {
-      cursor: pointer;
-      color: var(--global-theme-color);
-      border-top: 1px solid var(--global-divider-color);
-      padding-top: 1rem;
-      font-size: 1.1rem;
-      text-align: right;
-
-      &:hover {
-        text-decoration: underline;
-      }
-    }
-  }
-
-  .patent-grant-date {
-    color: var(--global-text-color-light);
-    font-size: 0.875rem;
-    margin-left: 0.5rem;
-    white-space: nowrap;
-  }
-}

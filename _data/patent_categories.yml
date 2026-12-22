@@ -1,0 +1,19 @@
+# 专利技术方向分类，供 /patents/ 页面的图标与分区使用。
+# key 对应 _data/patents.yml 中每条的 category 字段；归类有误时改那边的一行即可。
+# icon 取自主题自带的 Font Awesome Solid 图标集。
+
+anticheat:
+  label: 反外挂与作弊检测
+  icon: fa-shield-halved
+platform:
+  label: 游戏数据与平台
+  icon: fa-server
+recommend:
+  label: 推荐与投放
+  icon: fa-wand-magic-sparkles
+behavior:
+  label: 玩家行为与画像
+  icon: fa-chart-line
+model:
+  label: 游戏 AI 与模型
+  icon: fa-brain
