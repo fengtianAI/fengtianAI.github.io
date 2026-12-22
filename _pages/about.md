@@ -14,12 +14,12 @@ selected_papers: true # 包含标记为 "selected={true}" 的论文列表
 social: true # 在页面底部显示社交图标
 
 announcements:
-  enabled: true # 包含新闻列表
+  enabled: false # 包含新闻列表
   scrollable: true # 如果超过3条新闻，添加垂直滚动条
   limit: # 留空则包含 _news 文件夹中的所有新闻
 
 latest_posts:
-  enabled: true
+  enabled: false
   scrollable: true # 如果超过3篇新文章，添加垂直滚动条
   limit: # 留空则包含所有博客文章
 ---

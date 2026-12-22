@@ -1,4 +1,6 @@
 <!-- /patents/ 页面主体：顶部数据概览 + 第一发明人大卡片 + 其余专利折叠小卡片。 -->
+<!-- 注意：调用方必须用块级元素包裹本 include（见 _pages/patents.md 的 div.patents）。 -->
+<!-- kramdown 默认不解析块级 HTML 内部内容，少了包裹层，缩进 4 空格的标签会被当成代码块。 -->
 
 {% assign patents = site.data.patents %}
 
